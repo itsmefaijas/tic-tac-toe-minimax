@@ -1,0 +1,1 @@
+{ "name": "tic-tac-toe-minimax", "version": "1.0.0", "private": true, "description": "Unbeatable tic-tac-toe with visible minimax scores", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
