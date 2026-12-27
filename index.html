@@ -19,14 +19,19 @@
   <div class="row" style="justify-content:center">
     <label class="field">Opponent<select id="level"><option value="hard">Computer: hard (unbeatable)</option><option value="medium">Computer: medium</option><option value="easy">Computer: easy</option><option value="human">Friend on this device</option></select></label>
     <label class="field">You play<select id="side"><option value="X">X (first)</option><option value="O">O (second)</option></select></label>
+    <label class="field">Board<select id="board3"><option value="3,3">3 × 3, three in a row</option><option value="4,4">4 × 4, four in a row</option><option value="5,4">5 × 5, four in a row</option></select></label>
+    <label class="field">Rule<select id="rule"><option value="normal">Make a line to win</option><option value="misere">Misère: make a line and you lose</option></select></label>
     <label class="field"><span><input id="show" type="checkbox" checked> Show move scores</span></label>
+    <label class="field"><span><input id="coach" type="checkbox" checked> Tell me when I make a mistake</span></label>
   </div>
   <div class="score"><div><b id="sX">0</b>X wins</div><div><b id="sD">0</b>draws</div><div><b id="sO">0</b>O wins</div></div>
   <div id="board" role="grid" aria-label="Tic-tac-toe board"></div>
   <p id="msg" aria-live="polite" style="text-align:center;font-weight:600"></p>
-  <div class="row" style="justify-content:center"><button class="primary" id="again" type="button">New game</button><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset score</button></div>
+  <div class="row" style="justify-content:center"><button class="primary" id="again" type="button">New game</button><button id="undo" type="button">Undo</button><button id="hint" type="button">Hint</button><button id="reset" type="button">Reset score</button></div>
+  <p class="note" id="coachMsg" aria-live="polite" style="text-align:center"></p>
+  <div class="row" id="replay" hidden style="justify-content:center"><span class="note">Replay:</span><button id="rFirst" type="button">⏮</button><button id="rPrev" type="button">◀</button><span id="rPos" class="note"></span><button id="rNext" type="button">▶</button><button id="rLast" type="button">⏭</button></div>
 </section>
-<section class="card"><h2>How the computer thinks</h2><p>Minimax tries every possible future game. It scores a win as +10, a loss as −10 and a draw as 0, minus the number of moves it takes, so it prefers quick wins and slow losses. It then assumes you will also play your best and picks the square with the highest guaranteed score. The small numbers on empty squares show those scores for the player about to move.</p><p class="note" id="nodes"></p></section>
+<section class="card"><h2>How the computer thinks</h2><p>Minimax tries every possible future game. It scores a win as +10, a loss as −10 and a draw as 0, minus the number of moves it takes, so it prefers quick wins and slow losses. It then assumes you will also play your best and picks the square with the highest guaranteed score. The small marks on empty squares show those scores for the player about to move: W3 means a forced win in 3 moves, L2 a loss in 2, 0 a draw.</p><p>On 4 × 4 and 5 × 5 there are far too many games to try them all, so the computer looks a few moves ahead and then estimates who is better placed by counting open lines. A score like +12 means "ahead", not a sure win.</p><p class="note" id="nodes"></p></section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/tic-tac-toe-minimax">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="ttt.js"></script><script src="app.js"></script>

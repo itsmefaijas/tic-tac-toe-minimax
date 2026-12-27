@@ -7,8 +7,12 @@ Play tic-tac-toe against a computer that uses the minimax algorithm. On hard it 
 ## Features
 
 - Hard (unbeatable), medium and easy computer, or two players on one device
+- Bigger boards: 4 × 4 and 5 × 5 with four in a row, where the computer looks ahead and estimates open lines
+- Misère rule: make a line and you lose
+- A coach that tells you when your move turned a draw into a loss, and a hint that highlights the best square
+- Replay the finished game move by move
 - Play first as X or second as O
-- Minimax score shown on every empty square (+ means a win, − a loss, 0 a draw) with the number of positions checked
+- Minimax score shown on every empty square (W3 = win in 3, L2 = loss in 2, 0 = draw) with the number of positions checked
 - Undo, running score saved in your browser
 - The tests play the hard computer against every possible sequence of opponent moves and confirm it never loses
 
@@ -17,6 +21,7 @@ Play tic-tac-toe against a computer that uses the minimax algorithm. On hard it 
 ```js
 const TTT = require('./ttt.js');
 TTT.choose(['X', 'X', '', 'O', '', '', '', '', ''], 'O', 'hard').move; // 2 (blocks)
+TTT.Game(5, 4).choose(board25, 'O', 'hard');           // 5 × 5, four in a row
 ```
 
 ## Run locally

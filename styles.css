@@ -99,3 +99,7 @@ footer a{color:var(--blue);font-weight:600}
 #board button small{position:absolute;inset:auto 0 .2rem 0;font-size:.75rem;font-weight:600;color:#6b7b8c}
 #board button small.pos{color:#27ae60}#board button small.neg{color:#e74c3c}
 .score{display:flex;justify-content:center;gap:1.5rem;font-size:1.1rem}.score b{font-size:1.6rem;display:block;text-align:center}
+
+/* v3 features */
+#board[data-n="4"] button{font-size:clamp(2rem,9vw,3.4rem)}#board[data-n="5"] button{font-size:clamp(1.6rem,7vw,2.8rem)}#board[data-n="5"]{width:min(26rem,92vw)}
+#board button.hint{background:#fff3cd;box-shadow:inset 0 0 0 3px #f1c40f}
